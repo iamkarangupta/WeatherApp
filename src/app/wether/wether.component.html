@@ -1,0 +1,41 @@
+<div class="weather-app d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-lg rounded-4 p-4 glass-card">
+    <h2 class="text-center fw-bold mb-4">🌤 Weather Finder</h2>
+
+    <!-- Input -->
+    <div class="input-group mb-3">
+      <input 
+        type="text" 
+        class="form-control form-control-lg rounded-start-4" 
+        placeholder="Enter city name..." 
+        [(ngModel)]="city">
+      <button 
+        class="btn btn-gradient rounded-end-4 px-4" 
+        (click)="getWether()">
+        Search
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="alert alert-danger text-center rounded-3 py-2">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Weather Result -->
+    <div *ngIf="wetherData" class="weather-result text-center mt-4">
+      <h3 class="fw-bold">{{ wetherData.name }}</h3>
+      <h1 class="display-4 fw-bolder">{{ wetherData.main.temp }}°C</h1>
+      <p class="lead text-muted">{{ wetherData.weather[0].description | titlecase }}</p>
+      <div class="d-flex justify-content-around mt-3">
+        <div>
+          <p class="mb-0">💧 Humidity</p>
+          <strong>{{ wetherData.main.humidity }}%</strong>
+        </div>
+        <div>
+          <p class="mb-0">🌬 Wind</p>
+          <strong>{{ wetherData.wind.speed }} m/s</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
